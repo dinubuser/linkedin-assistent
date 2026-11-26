@@ -23,7 +23,7 @@ treffer=0
 echo "== Arbeitsordner"
 if grep -rniwF -f "$LISTE" . \
      --exclude-dir=.git --exclude-dir=dist --exclude-dir=__pycache__ --exclude-dir=.pytest_cache \
-     --exclude-dir=graphify-out \
+     --exclude-dir=graphify-out --exclude-dir=.claude --exclude-dir=.venv \
      --exclude=LICENSE --exclude=plugin.json --exclude=marketplace.json; then
   treffer=1
 fi

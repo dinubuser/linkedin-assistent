@@ -86,3 +86,12 @@ def test_leerzeilen_matchen_nicht_alles(tmp_path):
     (repo / "a.md").write_text("harmlos\n")
     git(repo, "add", "."); git(repo, "commit", "-qm", "x")
     assert scan(repo, liste).returncode == 0
+
+
+def test_claude_und_venv_ausgenommen(tmp_path):
+    repo, liste = setup(tmp_path)
+    (repo / ".claude").mkdir()
+    (repo / ".claude" / "settings.json").write_text("Geheimwort\n")
+    (repo / ".venv").mkdir()
+    (repo / ".venv" / "x.txt").write_text("Geheimwort\n")
+    assert scan(repo, liste).returncode == 0
