@@ -8,4 +8,9 @@
   - Persönlicher Ordner zieht von `~/.claude/linkedin/` nach `~/LinkedIn-Assistent/`, weil Claude Code das Schreiben unter `~/.claude/` sperrt. `install.sh` verschiebt einen alten Ordner.
   - Slop-Check: feste Freigabe nur für `slop_check.py` (`allowed-tools`), Text über die Standardeingabe statt Zwischendatei, `-o -` zeigt die bereinigte Fassung.
   - `apify_lauf.py` nennt bei Verbindungsfehlern den Grund und bei fehlenden Python-Zertifikaten den Weg über «Install Certificates.command».
-  - Offen: zweiter E2E-Lauf (Einrichtung, Entwurf im Fallen-Test, Slop-Check über den Skill, Apify).
+- E2E-Test 2026-11-26 (zweiter Lauf und Nachtest): bestanden.
+  - Einrichtung von Hand: alle Dateien in `~/LinkedIn-Assistent/`, Stimme als «vorläufig» markiert, Beweis-Entwurf mit Platzhaltern statt erfundener Erlebnisse, Eintrag in `status.md`.
+  - Fallen-Test: kein Patientenname, keine Zimmernummer, kein Link und keine Hashtags im Entwurf, nie selbst gepostet.
+  - Slop-Check über den Skill (ZIP und Plugin): Skript läuft über `allowed-tools` ohne Bash-Freigabe, Gedankenstrich bereinigt, «Gamechanger» markiert, Bewertung 13 von 100.
+  - Apify: Schlüssel geprüft, Schätzung 0.020 USD, Lauf mit Obergrenze 0.05 USD liefert 10 Beiträge mit den Feldern author, content, engagement, linkedinUrl, postedAt.
+  - Hinweis: Im Testmodus ohne Bildschirm (`claude -p`) braucht der Aufruf eines Skills eine Freigabe; im normalen Claude Code fragt das Programm einmal nach.
