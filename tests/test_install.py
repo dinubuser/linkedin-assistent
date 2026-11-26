@@ -35,9 +35,19 @@ def test_persoenlicher_ordner_bleibt(tmp_path):
 
 def test_zweite_installation_sichert_und_archiviert(tmp_path):
     installiere(tmp_path)
+    assert not (tmp_path / ".claude/linkedin-archiv").exists()
     installiere(tmp_path)
     c = tmp_path / ".claude"
     assert len(list((c / "agents").glob("linkedin-assistent.md.bak-*"))) == 1
     direkt = sorted(p.name for p in (c / "skills").iterdir())
-    assert direkt == sorted(SKILLS + ["_archiv"])
-    assert len(list((c / "skills/_archiv").iterdir())) == 4
+    assert direkt == sorted(SKILLS)
+    assert len(list((c / "linkedin-archiv").iterdir())) == 4
+
+
+def test_datei_statt_ordner_bricht_ab(tmp_path):
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude/linkedin").write_text("x")
+    r = installiere(tmp_path)
+    assert r.returncode == 1
+    assert "ist eine Datei" in r.stderr
+    assert not (tmp_path / ".claude/agents").exists()
