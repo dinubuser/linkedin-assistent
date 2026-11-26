@@ -28,9 +28,15 @@ if grep -rniwF -f "$LISTE" . \
   treffer=1
 fi
 
+echo "== Dateinamen"
+if find . \( -path ./.git -o -path ./.venv -o -path ./.claude -o -path ./dist -o -path ./graphify-out \) -prune -o -type f -print \
+     | grep -iwF -f "$LISTE"; then
+  treffer=1
+fi
+
 if git rev-parse --verify HEAD >/dev/null 2>&1; then
   echo "== Git-Geschichte (Inhalte und Nachrichten)"
-  if git log -p --all --format='commit %h%n%B' -- . \
+  if git log -p --text --all --format='commit %h%n%B' -- . \
        ':(exclude)LICENSE' ':(exclude)**/plugin.json' ':(exclude)**/marketplace.json' \
        | grep -niwF -f "$LISTE"; then
     treffer=1

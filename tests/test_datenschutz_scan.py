@@ -95,3 +95,9 @@ def test_claude_und_venv_ausgenommen(tmp_path):
     (repo / ".venv").mkdir()
     (repo / ".venv" / "x.txt").write_text("Geheimwort\n")
     assert scan(repo, liste).returncode == 0
+
+
+def test_treffer_im_dateinamen(tmp_path):
+    repo, liste = setup(tmp_path)
+    (repo / "Geheimwort-notiz.md").write_text("harmlos\n")
+    assert scan(repo, liste).returncode == 1
