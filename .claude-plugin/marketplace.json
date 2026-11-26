@@ -1,0 +1,11 @@
+{
+  "name": "linkedin-assistent",
+  "owner": { "name": "Dinu Buser" },
+  "plugins": [
+    {
+      "name": "linkedin-assistent",
+      "source": "./claude-code",
+      "description": "Deutscher LinkedIn-Assistent für Claude Code."
+    }
+  ]
+}

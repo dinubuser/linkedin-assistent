@@ -1,0 +1,45 @@
+import json
+import pathlib
+import re
+
+CC = pathlib.Path(__file__).resolve().parents[1] / "claude-code"
+REPO = CC.parent
+
+
+def frontmatter(p):
+    t = p.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n", t, re.S)
+    assert m, p
+    return m.group(1), t
+
+
+def test_agent_kopf():
+    fm, t = frontmatter(CC / "quellen" / "agent-kopf.md")
+    assert "name: linkedin-assistent" in fm and "description:" in fm
+    for muss in ["Schritt 0", "~/.claude/linkedin/profil.md", "meine-regeln.md", "linkedin-einrichten",
+                 "linkedin-recherche", "linkedin-slop-check", "linkedin-kommentare", "nie selbst"]:
+        assert muss in t, muss
+
+
+def test_skills_haben_frontmatter():
+    for name in ["linkedin-einrichten", "linkedin-recherche", "linkedin-kommentare", "linkedin-slop-check"]:
+        fm, _ = frontmatter(CC / "skills" / name / "SKILL.md")
+        assert f"name: {name}" in fm and "description:" in fm
+
+
+def test_einrichten_apify_helfer():
+    _, t = frontmatter(CC / "skills" / "linkedin-einrichten" / "SKILL.md")
+    for muss in ["read -s", "chmod 600", "--schluessel-pruefen", "von Hand", "nie im Chat"]:
+        assert muss in t, muss
+
+
+def test_plugin_json():
+    p = json.loads((CC / ".claude-plugin" / "plugin.json").read_text())
+    assert p["name"] == "linkedin-assistent" and p["license"] == "MIT" and re.match(r"\d+\.\d+\.\d+", p["version"])
+    m = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text())
+    assert m["plugins"][0]["source"] == "./claude-code"
+
+
+def test_keine_gedankenstriche():
+    for p in list((CC / "skills").rglob("SKILL.md")) + [CC / "quellen" / "agent-kopf.md"]:
+        assert not re.search("[–—]", p.read_text(encoding="utf-8")), p

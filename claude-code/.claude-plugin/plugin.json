@@ -1,0 +1,7 @@
+{
+  "name": "linkedin-assistent",
+  "version": "1.0.0",
+  "description": "Deutscher LinkedIn-Assistent: Beiträge in deiner Stimme, Recherche in deiner Nische, Kommentare, Slop-Check. Postet nie selbst.",
+  "author": { "name": "Dinu Buser" },
+  "license": "MIT"
+}
