@@ -45,3 +45,11 @@ def test_kommandozeile_json():
                        capture_output=True, text=True, check=True)
     daten = json.loads(r.stdout)
     assert daten["slop"] and daten["changes"]
+
+
+def test_standardeingabe_zeigt_bereinigten_text():
+    r = subprocess.run([sys.executable, str(SKRIPT), "-", "-o", "-"],
+                       input="Ein echter Gamechanger — wirklich.", capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.startswith("BEREINIGTER TEXT\nEin echter Gamechanger, wirklich.")
+    assert "Gamechanger" in r.stdout.split("Floskeln", 1)[1]

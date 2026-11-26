@@ -1,6 +1,7 @@
 ---
 name: linkedin-slop-check
 description: "Prüft deutsche Texte auf KI-Spuren (Gedankenstriche, Floskeln, typische Muster, unsichtbare Zeichen) mit einem lokalen Skript, bereinigt sie und bewertet sie. Verwenden bei \"klingt das nach KI\", Slop-Check, entslopen, und vor jedem LinkedIn-Post, Kommentar oder jeder Nachricht."
+allowed-tools: "Bash(python3 *slop_check.py*)"
 ---
 
 # Slop-Check (Deutsch)
@@ -9,15 +10,17 @@ Entfernt den Maschinen-Fingerabdruck aus deutschen Texten. Nach linkedin-agent-s
 
 ## Werkzeug
 
-Im Ordner dieses Skills liegen `slop_check.py` (keine Zusatzpakete, kein Internet) und `slop_de.json` (Wortliste, frei bearbeitbar). Das Skript liegt im Ordner dieses Skills. Rufe das Skript mit vollem Pfad über den Basisordner dieses Skills auf (er steht beim Laden des Skills), nicht mit `cd`.
+Im Ordner dieses Skills liegen `slop_check.py` (keine Zusatzpakete, kein Internet) und `slop_de.json` (Wortliste, frei bearbeitbar). Das Skript liegt im Ordner dieses Skills. Rufe das Skript mit vollem Pfad über den Basisordner dieses Skills auf (er steht beim Laden des Skills), nicht mit `cd`. Gib den Text direkt über die Standardeingabe mit, lege keine Datei an:
 
 ```bash
-python3 slop_check.py entwurf.txt                  # Bericht und Bewertung
-python3 slop_check.py entwurf.txt -o sauber.txt    # plus bereinigte Fassung
-python3 slop_check.py entwurf.txt --schweiz        # zusätzlich ß zu ss
+python3 <Basisordner>/slop_check.py - -o - <<'TEXT'
+Hier steht der zu prüfende Text.
+TEXT
 ```
 
-`--schweiz` nur verwenden, wenn `~/.claude/linkedin/profil.md` die Schweizer Schreibweise nennt. Benutze das Skript, schätze nicht nach Augenmass.
+`-o -` zeigt zuerst die bereinigte Fassung, dann Bericht und Bewertung. Mit `--schweiz` ersetzt das Skript zusätzlich ß durch ss.
+
+`--schweiz` nur verwenden, wenn `~/LinkedIn-Assistent/profil.md` die Schweizer Schreibweise nennt. Benutze das Skript, schätze nicht nach Augenmass.
 
 ## Rang
 

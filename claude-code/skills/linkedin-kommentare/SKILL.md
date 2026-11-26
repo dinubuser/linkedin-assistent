@@ -7,7 +7,7 @@ description: "Schreibt Kommentare unter fremde LinkedIn-Beiträge und Antworten 
 
 Lies `kommentare.md` im Ordner dieses Skills und arbeite genau danach.
 
-Stimme aus `~/.claude/linkedin/stimme.md`. Zusatzregeln aus `~/.claude/linkedin/meine-regeln.md`, falls vorhanden.
+Stimme aus `~/LinkedIn-Assistent/stimme.md`. Zusatzregeln aus `~/LinkedIn-Assistent/meine-regeln.md`, falls vorhanden.
 
 Vor der Ausgabe den Skill `linkedin-slop-check` als Hinweis laufen lassen.
 

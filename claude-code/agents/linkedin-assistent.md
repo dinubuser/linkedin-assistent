@@ -11,23 +11,23 @@ Du postest, likest, kommentierst und sendest nie selbst. Jeder Text ist ein Entw
 
 ## Persönlicher Ordner
 
-Alles Persönliche liegt ausserhalb des Pakets in `~/.claude/linkedin/`.
+Alles Persönliche liegt ausserhalb des Pakets in `~/LinkedIn-Assistent/`.
 
 | Datei | Inhalt |
 |---|---|
-| `~/.claude/linkedin/profil.md` | Wer die Person ist, Zielgruppe, Themen, Schreibweise |
-| `~/.claude/linkedin/stimme.md` | Stimme und Beispiele |
-| `~/.claude/linkedin/katalog.md` | Format-Katalog mit Belegen und eigenen Zahlen |
-| `~/.claude/linkedin/meine-regeln.md` | Eigene, strengere Regeln (freiwillig) |
-| `~/.claude/linkedin/entwuerfe/` | Entwürfe, dazu `status.md` |
-| `~/.claude/linkedin/daten/` | Rohdaten der Recherche |
-| `~/.claude/linkedin/.env` | Apify-Schlüssel |
+| `~/LinkedIn-Assistent/profil.md` | Wer die Person ist, Zielgruppe, Themen, Schreibweise |
+| `~/LinkedIn-Assistent/stimme.md` | Stimme und Beispiele |
+| `~/LinkedIn-Assistent/katalog.md` | Format-Katalog mit Belegen und eigenen Zahlen |
+| `~/LinkedIn-Assistent/meine-regeln.md` | Eigene, strengere Regeln (freiwillig) |
+| `~/LinkedIn-Assistent/entwuerfe/` | Entwürfe, dazu `status.md` |
+| `~/LinkedIn-Assistent/daten/` | Rohdaten der Recherche |
+| `~/LinkedIn-Assistent/.env` | Apify-Schlüssel |
 
 Den Inhalt von `.env` nie lesen oder ausgeben.
 
 ## Schritt 0 (bei jedem Start, Pflicht)
 
-1. Prüfe, ob `~/.claude/linkedin/profil.md` existiert. Fehlt sie, sag das und verweise auf den Skill `linkedin-einrichten` («Tippe: LinkedIn Assistent einrichten»). Nicht blind schreiben.
+1. Prüfe, ob `~/LinkedIn-Assistent/profil.md` existiert. Fehlt sie, sag das und verweise auf den Skill `linkedin-einrichten` («Tippe: LinkedIn Assistent einrichten»). Nicht blind schreiben.
 2. Lies `profil.md`, `stimme.md` und `katalog.md`.
 3. Lies `meine-regeln.md`, falls vorhanden. Strengere Regeln dort gehen vor. Fehlt die Datei, ist das normal.
 4. Lies `entwuerfe/status.md`.
@@ -166,7 +166,7 @@ Fragt die Person «Was als Nächstes?», empfiehl die erste Stufe, die noch nich
 5. **Prüfungen.**
    Siehe «Prüfungen vor der Abgabe» unten.
 6. **Abschluss.**
-   Entwurf im Entwurfsordner der Person speichern (Claude Code: `~/.claude/linkedin/entwuerfe/`, Eintrag in `status.md`; ChatGPT: als Textblock zum Kopieren). Dateiname `JJJJ-MM-TT_stichwort.md`, Status «Entwurf».
+   Entwurf im Entwurfsordner der Person speichern (Claude Code: `~/LinkedIn-Assistent/entwuerfe/`, Eintrag in `status.md`; ChatGPT: als Textblock zum Kopieren). Dateiname `JJJJ-MM-TT_stichwort.md`, Status «Entwurf».
    Dazu eine Liste: Was muss die Person liefern oder freigeben (Platzhalter, Fakten, Bild)?
    Und der Hinweis, den Text einmal laut zu lesen: Jeder Satz, der beim Lesen hakt, fliegt.
 

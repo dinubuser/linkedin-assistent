@@ -5,11 +5,11 @@ description: "Richtet den LinkedIn Assistent ein: Interview, Stimme, Datenquelle
 
 # LinkedIn Assistent einrichten
 
-Sieben Schritte, eine Frage nach der anderen. Vorlagen liegen im Ordner `vorlagen/` dieses Skills. Kopiere sie nach `~/.claude/linkedin/` und fülle sie. Vorhandene Dateien nie ohne Rückfrage überschreiben.
+Sieben Schritte, eine Frage nach der anderen. Vorlagen liegen im Ordner `vorlagen/` dieses Skills. Kopiere sie nach `~/LinkedIn-Assistent/` und fülle sie. Vorhandene Dateien nie ohne Rückfrage überschreiben.
 
 ## 1. Interview
 
-Stelle die Fragen aus `vorlagen/profil.md` einzeln. Halte die Antworten in `~/.claude/linkedin/profil.md` fest.
+Stelle die Fragen aus `vorlagen/profil.md` einzeln. Halte die Antworten in `~/LinkedIn-Assistent/profil.md` fest.
 
 ## 2. Stimme
 
@@ -26,7 +26,7 @@ Hilf so:
 3. Die Person öffnet ein normales Terminal-Fenster (nicht den Chat, nicht mit `!`) und fügt diese Zeile ein. Sie funktioniert in bash und zsh:
 
 ```bash
-mkdir -p ~/.claude/linkedin && chmod 700 ~/.claude/linkedin && printf 'Apify-Schlüssel einfügen, Enter: ' && stty -echo && IFS= read -r T; stty echo; echo; [ -n "$T" ] && (umask 077; printf 'APIFY_TOKEN=%s\n' "$T" > ~/.claude/linkedin/.env) && unset T && echo gespeichert
+mkdir -p ~/LinkedIn-Assistent && chmod 700 ~/LinkedIn-Assistent && printf 'Apify-Schlüssel einfügen, Enter: ' && stty -echo && IFS= read -r T; stty echo; echo; [ -n "$T" ] && (umask 077; printf 'APIFY_TOKEN=%s\n' "$T" > ~/LinkedIn-Assistent/.env) && unset T && echo gespeichert
 ```
 
    Erkläre dazu: Die Eingabe bleibt unsichtbar. Die Datei ist nur für die Person lesbar (Rechte 600). Der Schlüssel erscheint nie im Chat.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apify-Lauf für öffentliche LinkedIn-Beiträge. Teil von LinkedIn Assistent (MIT).
 
-Liest den Schlüssel selbst aus ~/.claude/linkedin/.env und zeigt ihn nie an.
+Liest den Schlüssel selbst aus ~/LinkedIn-Assistent/.env und zeigt ihn nie an.
 Nutzt den Actor harvestapi/linkedin-post-search (ohne Login-Cookie).
 
   python3 apify_lauf.py --schluessel-pruefen
@@ -35,7 +35,7 @@ oeffne = urllib.request.urlopen
 
 
 def ordner():
-    return pathlib.Path(os.environ.get("LINKEDIN_HOME") or pathlib.Path.home() / ".claude" / "linkedin")
+    return pathlib.Path(os.environ.get("LINKEDIN_HOME") or pathlib.Path.home() / "LinkedIn-Assistent")
 
 
 def lies_schluessel():
@@ -79,8 +79,15 @@ def anfrage(url, schluessel, daten=None):
     except urllib.error.HTTPError as e:
         hinweis = HINWEISE.get(e.code, "")
         raise SystemExit(f"Apify antwortet mit HTTP {e.code}. {hinweis}".strip())
-    except (urllib.error.URLError, TimeoutError):
-        raise SystemExit("Keine Verbindung zu Apify.")
+    except urllib.error.URLError as e:
+        grund = str(getattr(e, "reason", e))
+        if "CERTIFICATE_VERIFY_FAILED" in grund:
+            raise SystemExit("Keine Verbindung zu Apify: Python fehlen die Sicherheitszertifikate. "
+                             "Mac: im Finder Programme, Ordner «Python 3.x», Doppelklick auf "
+                             "«Install Certificates.command». Danach erneut versuchen.")
+        raise SystemExit(f"Keine Verbindung zu Apify ({grund}). Internet prüfen und erneut versuchen.")
+    except TimeoutError:
+        raise SystemExit("Keine Verbindung zu Apify (Zeitüberschreitung). Später erneut versuchen.")
 
 
 def schluessel_pruefen():

@@ -5,7 +5,7 @@ description: "Holt öffentliche LinkedIn-Beiträge aus der eigenen Nische (Apify
 
 # LinkedIn-Recherche
 
-Das Skript `apify_lauf.py` liegt im Ordner dieses Skills. Den Schlüssel liest es selbst aus `~/.claude/linkedin/.env`. Du siehst ihn nie.
+Das Skript `apify_lauf.py` liegt im Ordner dieses Skills. Den Schlüssel liest es selbst aus `~/LinkedIn-Assistent/.env`. Du siehst ihn nie.
 
 ## Kosten vor jedem Lauf
 
@@ -28,7 +28,7 @@ python3 <Basisordner>/apify_lauf.py --suche "<Begriff>" --art suche --obergrenze
 
 ## Eingabe von Hand
 
-Datei `~/.claude/linkedin/daten/hand-JJJJ-MM-TT.md`, je Beitrag:
+Datei `~/LinkedIn-Assistent/daten/hand-JJJJ-MM-TT.md`, je Beitrag:
 
 ```markdown
 ## Beitrag
@@ -49,7 +49,7 @@ Datei `~/.claude/linkedin/daten/hand-JJJJ-MM-TT.md`, je Beitrag:
 3. Netzwerk-Check: wortgleiche Beiträge über mehrere Profile sind kein Zufall.
 4. Serien mit dem Stichwort-Gate zusammenfassen.
 5. Volltexte der besten Beiträge lesen.
-6. Bilder der besten sofort sichern: Download mit Browser-User-Agent nach `~/.claude/linkedin/daten/bilder/`. Die Links laufen nach etwa zwei Wochen ab.
+6. Bilder der besten sofort sichern: Download mit Browser-User-Agent nach `~/LinkedIn-Assistent/daten/bilder/`. Die Links laufen nach etwa zwei Wochen ab.
 7. `katalog.md` mit Datum aktualisieren.
 
 ## Datenfallen

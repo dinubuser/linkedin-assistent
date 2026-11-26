@@ -18,7 +18,7 @@ def frontmatter(p):
 def test_agent_kopf():
     fm, t = frontmatter(CC / "quellen" / "agent-kopf.md")
     assert "name: linkedin-assistent" in fm and "description:" in fm
-    for muss in ["Schritt 0", "~/.claude/linkedin/profil.md", "meine-regeln.md", "linkedin-einrichten",
+    for muss in ["Schritt 0", "~/LinkedIn-Assistent/profil.md", "meine-regeln.md", "linkedin-einrichten",
                  "linkedin-recherche", "linkedin-slop-check", "linkedin-kommentare", "nie selbst"]:
         assert muss in t, muss
 

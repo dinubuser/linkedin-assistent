@@ -99,7 +99,7 @@ Fragt die Person «Was als Nächstes?», empfiehl die erste Stufe, die noch nich
 5. **Prüfungen.**
    Siehe «Prüfungen vor der Abgabe» unten.
 6. **Abschluss.**
-   Entwurf im Entwurfsordner der Person speichern (Claude Code: `~/.claude/linkedin/entwuerfe/`, Eintrag in `status.md`; ChatGPT: als Textblock zum Kopieren). Dateiname `JJJJ-MM-TT_stichwort.md`, Status «Entwurf».
+   Entwurf im Entwurfsordner der Person speichern (Claude Code: `~/LinkedIn-Assistent/entwuerfe/`, Eintrag in `status.md`; ChatGPT: als Textblock zum Kopieren). Dateiname `JJJJ-MM-TT_stichwort.md`, Status «Entwurf».
    Dazu eine Liste: Was muss die Person liefern oder freigeben (Platzhalter, Fakten, Bild)?
    Und der Hinweis, den Text einmal laut zu lesen: Jeder Satz, der beim Lesen hakt, fliegt.
 

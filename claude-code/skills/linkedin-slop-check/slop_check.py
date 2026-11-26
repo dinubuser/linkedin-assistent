@@ -158,7 +158,7 @@ def score(raw, cleaned, slop, flags, schweiz=False):
 def main():
     ap = argparse.ArgumentParser(description="Slop-Check fuer deutsche Texte")
     ap.add_argument("input", help="Textdatei oder - fuer Standardeingabe")
-    ap.add_argument("-o", "--out", help="bereinigte Fassung hierhin schreiben")
+    ap.add_argument("-o", "--out", help="bereinigte Fassung hierhin schreiben (- = auf den Bildschirm)")
     ap.add_argument("--lexicon", default=os.path.join(HERE, "slop_de.json"))
     ap.add_argument("--json", action="store_true", help="Ergebnis als JSON")
     ap.add_argument("--schweiz", action="store_true", help="ß durch ss ersetzen (Schweizer Schreibweise)")
@@ -171,7 +171,11 @@ def main():
     flags = find_structures(cleaned, lex)
     checks, overall, verdict, fp = score(raw, cleaned, slop, flags, schweiz=args.schweiz)
 
-    if args.out:
+    if args.out == "-":
+        print("BEREINIGTER TEXT")
+        print(cleaned)
+        print()
+    elif args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(cleaned)
 

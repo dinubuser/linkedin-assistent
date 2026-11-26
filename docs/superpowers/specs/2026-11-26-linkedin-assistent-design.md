@@ -65,14 +65,14 @@ Gegenüber dem mündlichen Entwurf neu: Skill `linkedin-recherche`. Er bündelt 
 Stratege und Ghostwriter. Modi: Post (Standard), Recherche, Performance, Profil-Check, Content-Plan, Kommentare, Sparring.
 
 **Schritt 0 bei jedem Start (Pflicht):**
-1. Prüfen, ob `~/.claude/linkedin/profil.md` existiert. Fehlt es: auf `linkedin-einrichten` verweisen, nicht blind schreiben.
+1. Prüfen, ob `~/LinkedIn-Assistent/profil.md` existiert. Fehlt es: auf `linkedin-einrichten` verweisen, nicht blind schreiben.
 2. `profil.md`, `stimme.md`, `katalog.md` lesen.
 3. `meine-regeln.md` lesen, **falls vorhanden**. Diese Regeln gehen den Kernregeln vor, wenn sie strenger sind. Fehlt die Datei, ist das normal.
 4. `entwuerfe/status.md` lesen (Novelty-Check gegen die letzten eigenen Beiträge).
 
 Der Agent enthält keine Angaben zu einer bestimmten Person, einem Beruf oder einem Arbeitgeber.
 
-### Persönlicher Ordner `~/.claude/linkedin/`
+### Persönlicher Ordner `~/LinkedIn-Assistent/`
 
 | Datei | Inhalt | angelegt von |
 |---|---|---|
@@ -107,7 +107,7 @@ Ruft `slop_check.py` aus dem eigenen Skill-Ordner auf. **Pfadregel:** Skripte we
 
 ### Installation
 
-- **ZIP-Weg:** ZIP entpacken, einen Satz in Claude Code kopieren. `install.sh` kopiert Agent und Skills nach `~/.claude/`, sichert Vorhandenes mit Zeitstempel und legt `~/.claude/linkedin/` nur an, wenn es fehlt. Ein vorhandener persönlicher Ordner wird nie überschrieben.
+- **ZIP-Weg:** ZIP entpacken, einen Satz in Claude Code kopieren. `install.sh` kopiert Agent und Skills nach `~/.claude/`, sichert Vorhandenes mit Zeitstempel und legt `~/LinkedIn-Assistent/` nur an, wenn es fehlt. Ein vorhandener persönlicher Ordner wird nie überschrieben.
 - **Plugin-Weg:** über die Marketplace-Datei im Repo.
 
 ## Fassung ChatGPT (handy-zuerst)

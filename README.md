@@ -25,7 +25,7 @@ Wähle einen der beiden Wege.
 Führe ~/Downloads/linkedin-assistent-claude-code/install.sh aus und erkläre mir jeden Schritt.
 ```
 
-Das Skript sichert vorhandene Dateien mit Zeitstempel. Dein persönlicher Ordner `~/.claude/linkedin/` wird nie überschrieben.
+Das Skript sichert vorhandene Dateien mit Zeitstempel. Dein persönlicher Ordner `~/LinkedIn-Assistent/` wird nie überschrieben.
 
 ### Weg 2: Plugin
 
@@ -65,11 +65,11 @@ Beispielsätze für den Alltag:
 
 Apify ist ein Dienst, der öffentliche LinkedIn-Beiträge für dich abruft, damit der Assistent sieht, was in deiner Nische funktioniert. Er ist freiwillig. Ohne Apify trägst du 3 bis 5 Beiträge von Hand ein. Ein Lauf kostet wenig, und der Assistent nennt dir den Preis vorher und startet erst nach deinem Ja. Es braucht kein LinkedIn-Login und kein Cookie.
 
-Den Apify-Schlüssel speicherst du in einem normalen Terminal-Fenster, nie im Chat. Der Assistent zeigt dir bei der Einrichtung die Zeile dafür. Der Schlüssel liegt danach nur auf deinem Computer in `~/.claude/linkedin/.env`, und der Assistent liest ihn nie.
+Den Apify-Schlüssel speicherst du in einem normalen Terminal-Fenster, nie im Chat. Der Assistent zeigt dir bei der Einrichtung die Zeile dafür. Der Schlüssel liegt danach nur auf deinem Computer in `~/LinkedIn-Assistent/.env`, und der Assistent liest ihn nie.
 
 ## Deine Daten
 
-Alles Persönliche liegt bei dir im Ordner `~/.claude/linkedin/`: dein Profil, deine Stimme, der Format-Katalog, deine Entwürfe, die Rohdaten der Recherche und der Apify-Schlüssel. Nichts davon geht an den Herausgeber dieses Pakets. Bei ChatGPT bleiben deine Angaben in deinem eigenen Projekt.
+Alles Persönliche liegt bei dir im Ordner `~/LinkedIn-Assistent/`: dein Profil, deine Stimme, der Format-Katalog, deine Entwürfe, die Rohdaten der Recherche und der Apify-Schlüssel. Nichts davon geht an den Herausgeber dieses Pakets. Bei ChatGPT bleiben deine Angaben in deinem eigenen Projekt.
 
 ## Grundlagen und Dank
 

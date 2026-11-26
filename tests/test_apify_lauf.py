@@ -144,3 +144,16 @@ def test_dateiname_mit_uhrzeit(tmp_path, monkeypatch):
     al.main(["--suche", "x", "--obergrenze", "0.1", "--art", "test"])
     name = next((tmp_path / "daten").glob("scrape-test-*.json")).name
     assert re.fullmatch(r"scrape-test-\d{4}-\d{2}-\d{2}-\d{4}\.json", name)
+
+
+def test_zertifikatfehler_gibt_hinweis(tmp_path, monkeypatch):
+    import urllib.error
+    mit_ordner(tmp_path, monkeypatch)
+
+    def oeffne(req, timeout=None):
+        raise urllib.error.URLError("[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed")
+
+    monkeypatch.setattr(al, "oeffne", oeffne)
+    with pytest.raises(SystemExit) as e:
+        al.main(["--suche", "x", "--obergrenze", "0.1"])
+    assert "Install Certificates.command" in str(e.value)
