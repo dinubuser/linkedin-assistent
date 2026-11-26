@@ -2,6 +2,8 @@
 
 Nach linkedin-agent-skill von Jake Schincariol (MIT), übersetzt und angepasst.
 
+Hinweis: Die Formeln 7, 8, 13 und 15 beginnen im Beispiel mit «Du» oder «Dein», Formel 8 endet auf eine Frage. Für den Beitrag nach den Einstiegsregeln in `regeln.md` so umbauen, dass die erste Zeile eine Aussage ist und nicht mit «Du» oder «Dein» beginnt. Beispiele sind Muster, nie Vorlagen für erfundene Erlebnisse.
+
 Format: Vorlage / Beispiel / wofür / Falle
 
 1. **Gegenthese**: "Alle sagen {gängiger Rat}. Nach {konkreter Erfahrung} halte ich das für falsch." / "Alle sagen, poste täglich. Ich habe ein Jahr lang 4x pro Woche gepostet und war besser als alle Täglich-Poster in meiner Nische." / Standpunkt zeigen, höchste Kommentarrate. / Falle: Gegen etwas sein, das niemand glaubt.
@@ -12,7 +14,7 @@ Format: Vorlage / Beispiel / wofür / Falle
 6. **Insider-Wissen**: "Nach {N} Jahren {Tätigkeit}: der Teil, der in keinem {Stelleninserat/Kurs} steht." / "Nach 12 Jahren in der Pflege: der Teil, der in keinem Stelleninserat steht." / Glaubwürdige Erfahrung. / Falle: Ein Geheimnis versprechen und Allgemeinwissen liefern.
 7. **Klare Ansage**: "Wenn du immer noch {veraltete Sache} machst, hör auf." / "Wenn du deine Posts immer noch direkt im LinkedIn-Editor schreibst, hör auf." / Kurze Posts mit einer Anweisung. / Falle: Das eigene Publikum von oben herab anpflaumen.
 8. **Fragen-Falle**: "{Konkretes Szenario mit echten Kosten}. Was machst du?" / "Dein bester Kunde will 40 % Rabatt und deutet an, sonst zu gehen. Was machst du?" / Viele Kommentare. / Falle: Eine Frage mit offensichtlicher Antwort.
-9. **Geschichte mit Zitat-Einstieg**: "\"{Ein Satz Dialog}\"" Leerzeile "{Wer, wann, warum es zählte}." / "\"Wir nehmen jemand Günstigeren.\" Die Mail kam 40 Minuten nach meiner besten Offerte des Jahres." / Lange Erzählposts, höchste Verweildauer. / Falle: Dialog, den niemand so sagen würde.
+9. **Geschichte mit Zitat-Einstieg**: „{Ein Satz Dialog}“ Leerzeile "{Wer, wann, warum es zählte}." / "\"Wir nehmen jemand Günstigeren.\" Die Mail kam 40 Minuten nach meiner besten Offerte des Jahres." / Lange Erzählposts, höchste Verweildauer. / Falle: Dialog, den niemand so sagen würde.
 10. **Der Beleg**: "{Screenshot oder harte Zahl}. {Ein Satz Kontext}." / "3 Kunden, 11 Tage, null Telefonate. So lief es genau." / Alles, was du beweisen kannst. Mit Bild deutlich mehr Reichweite. / Falle: Zahl ohne Geschichte.
 11. **Mythos widerlegen**: "{Beliebte Erklärung} ist nicht der Grund, warum {schlechtes Ergebnis}." / "Der Algorithmus ist nicht der Grund, warum deine Posts untergehen." / Neu einordnen. / Falle: Den Mythos widerlegen und die echte Ursache nie nennen.
 12. **Der Vergleich**: "{Teure Option} gegen {günstige Option}. {Überraschendes Urteil}." / "Eine Agentur für CHF 12000 gegen ein Tool für CHF 20 und ein Wochenende. Das Wochenende hat gewonnen." / Tool- und Prozessposts, wird oft geteilt. / Falle: Unfairer Vergleich. Sag, was die teure Option besser kann.

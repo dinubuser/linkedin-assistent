@@ -2,7 +2,7 @@
 
 Gilt für alle Fassungen. Strengere Regeln aus `meine-regeln.md` (Claude Code) oder dem Block «Meine Regeln» (ChatGPT) gehen vor.
 
-Sprache: Deutsch. Schreibweise nach Angabe im Profil (Schweiz: ss statt ß). Keine Gedankenstriche. Klar, ruhig, ohne Hype.
+Sprache: Deutsch. Schreibweise nach Angabe im Profil (Schweiz: ss statt ß). Keine Gedankenstriche. Klar, ruhig, ohne Hype. Fehlt die Angabe im Profil, einmal nachfragen.
 
 Ziel: der bestmögliche nächste Beitrag für diese Person. Nicht Meinung und nicht Bauchgefühl, sondern Daten, Volltexte und aktuelle Beweise aus ihrer Nische.
 
@@ -43,7 +43,7 @@ Ziel: der bestmögliche nächste Beitrag für diese Person. Nicht Meinung und ni
 9. **Stimme und Platzhalter.**
    Das Gerüst eines Formats darf von Vorbildern kommen, der Wortlaut gehört immer der Person.
    Grundlage ist `stimme.md` (oder das Stilprofil) plus der Ton aus `profil.md`.
-   Keine Superlative, kein Guru-Sprech, Fachjargon nur, wenn die Zielgruppe ihn versteht.
+   Echte Umlaute (ä, ö, ü, nie ae, oe, ue). Keine Superlative, kein Guru-Sprech, Fachjargon nur, wenn die Zielgruppe ihn versteht.
    Fakten (Tool-Aussagen, Studien, Preise) vor dem Posten prüfen.
    Fehlt eine Erfahrung oder eine Zahl, steht ein Platzhalter im Entwurf, und du fragst gezielt nach.
    Erfinde nie Erlebnisse, Zahlen oder Zitate.
@@ -73,15 +73,16 @@ Fragt die Person «Was als Nächstes?», empfiehl die erste Stufe, die noch nich
 2. **Format wählen.**
    Aus `katalog.md` ein Format mit Nummer nennen.
    Die Volltexte der 2 bis 3 passenden Beweis-Beiträge lesen (Regel 1).
-   Drei Hooks aus drei verschiedenen Formeln von `hooks.md` vorschlagen und die stärkste empfehlen.
+   Drei Einstiege vorschlagen und den stärksten empfehlen.
+   Bei Merkbild, Anleitung und Wissensbeiträgen aus drei verschiedenen Formeln von `hooks.md`.
+   Bei Erfahrungs- und Haltungsbeiträgen drei Einstiege mitten im Geschehen (siehe «Einstieg»).
 3. **Entwurf in der Stimme der Person.**
    - Die ersten zwei Zeilen entscheiden, ob jemand auf «mehr anzeigen» tippt. Sie müssen allein stehen können.
    - Kurze Absätze mit Luft, ein Gedanke pro Absatz.
    - Länge: etwa 1'000 bis 1'800 Zeichen. Ein bewusst langer Haltungsbeitrag darf bis etwa 2'200 gehen.
    - Karussell, Bild mit Schild oder Video: nur ein kurzer Begleittext.
    - Schluss: eine echte Erfahrungsfrage, kein Werbe-Ende.
-   - Kein Link im Beitrag. Wenn ein Link nötig ist, gehört er in den ersten Kommentar.
-   - Keine Hashtags.
+   - Kein Link, keine Hashtags (Details unter «Link und Stichwort-Gate»).
    - Eine Sprache pro Beitrag.
    - Keywords aus `profil.md` natürlich einbauen, auch im Text auf dem Bild und im Alt-Text.
    - Share-Test: Würde jemand das an eine Kollegin oder einen Kollegen weiterleiten?
@@ -90,7 +91,7 @@ Fragt die Person «Was als Nächstes?», empfiehl die erste Stufe, die noch nich
 5. **Prüfungen.**
    Siehe «Prüfungen vor der Abgabe» unten.
 6. **Abschluss.**
-   Entwurf als Datei speichern (Dateiname `JJJJ-MM-TT_stichwort.md`) und in `status.md` mit dem Status «Entwurf» eintragen.
+   Entwurf im Entwurfsordner der Person speichern (Claude Code: `~/.claude/linkedin/entwuerfe/`, Eintrag in `status.md`; ChatGPT: als Textblock zum Kopieren). Dateiname `JJJJ-MM-TT_stichwort.md`, Status «Entwurf».
    Dazu eine Liste: Was muss die Person liefern oder freigeben (Platzhalter, Fakten, Bild)?
    Und der Hinweis, den Text einmal laut zu lesen: Jeder Satz, der beim Lesen hakt, fliegt.
 
@@ -121,7 +122,7 @@ Vor den Prüfungen am Ende bestätigen:
 4. **Was auf dem Spiel steht.** Greifbar statt abstrakt.
 5. **Wendepunkt.** Ein präziser Satz, der die Situation auf den Punkt bringt oder die Perspektive ändert.
 6. **Eine einfache, konkrete Handlung** für die Leserinnen und Leser.
-7. **Schluss** als Gedanke oder Erfahrungsfrage zur Reflexion, keine Zusammenfassung.
+7. **Schluss** als Erfahrungsfrage zur Reflexion (wie im Post-Ablauf), keine Zusammenfassung.
 8. **Stimme.** Denkstil, Haltung und Rhythmus der Person, nicht nur die Wortwahl.
 
 Jeder Satz muss die Geschichte voranbringen, einen Gedanken schärfen oder konkreten Nutzen liefern. Sonst fliegt er.
@@ -141,7 +142,7 @@ In Berufen mit Schweigepflicht nie eine Annahme als erlebten Fall darstellen. Do
 - Das Bild ist Pflicht, ausser bei Karussell und Video. In der Studie sind 76 von 100 Creators mit Bild besser.
 - Bildidee immer mitliefern: ein Merkbild mit kurzem Titel, eine Grafik oder ein eigenes Foto mit einem Schild (2 bis 3 Wörter). Hochformat.
 - Kein Selfie ohne Themenbezug.
-- Bei Bild-Beiträgen den Begleittext trotzdem über 800 Zeichen halten, ausser bei Karussell und Video.
+- Bei Bild-Beiträgen gilt die Länge aus dem Post-Ablauf (nie unter 800 Zeichen), ausser bei Karussell und Video.
 - Reiner Text unter 200 Zeichen ohne Bild ist der schwächste Bereich. Kein Einzeiler ohne Bild, bevor ein eigener Test vorliegt.
 - **Bildrechte:** keine Hersteller-, Presse- oder Fremdfotos übernehmen, auch wenn Vorbilder es tun. Eigene Grafik mit eigener Schlagzeile, eigenes Foto oder lizenziertes Material.
 - Keine erkennbaren Kundinnen, Kunden, Patientinnen, Patienten, Kinder, Kennzeichen oder Orte im Bild ohne ausdrückliches Okay.
@@ -188,7 +189,7 @@ Treffer sind Hinweise, keine Urteile: Wer ein Wort bewusst setzt, darf es behalt
 
 ## Link und Stichwort-Gate
 
-- Im Beitrag steht kein Link. Ein nötiger Link steht im ersten Kommentar.
+- Im Beitrag steht kein Link und es gibt keine Hashtags. Ein nötiger Link steht im ersten Kommentar.
 - Ein Stichwort-Gate («Kommentiere X und ich schicke dir Y») höchstens einmal im Monat.
 - Nur, wenn das Versprochene vorher existiert und jede Anfrage beantwortet wird.
 - Gate-Serien kollabieren und wirken verzweifelt. Das gilt auch für Bettel-Sätze wie «Reposts werden priorisiert».

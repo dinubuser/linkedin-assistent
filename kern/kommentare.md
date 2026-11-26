@@ -3,7 +3,7 @@
 Teil A: Kommentare unter fremden Posts. Teil B: Antworten unter eigenen Posts.
 Nach linkedin-agent-skill von Jake Schincariol (MIT), übersetzt und angepasst.
 
-Schreibregeln: Schweizer Schreibweise (kein Eszett), keine Gedankenstriche, klar, ruhig, ehrlich, bodenständig. Stimme aus der Stimme-Datei der Person.
+Schreibregeln: Schreibweise nach Angabe im Profil (Schweiz: ss statt ß), keine Gedankenstriche, klar, ruhig, ehrlich, bodenständig. Stimme aus der Stimme-Datei der Person.
 Vor der Ausgabe den Slop-Check laufen lassen, falls verfügbar. Kurze Texte werden genau gelesen.
 
 ## Eingabe
@@ -28,11 +28,11 @@ Post-Text oder Screenshot, ideal mit Name und Rolle. Bei einem Link, der sich ni
 
 ### Kurzformel
 
-1 Satz gezielter Bezug, 2 bis 3 Sätze eigene Erfahrung oder Einsicht, 1 offene Frage. Mindestens 15 Wörter, Namen nutzen, kein Link, kein Verkauf.
+1 Satz gezielter Bezug, 2 bis 3 Sätze eigene Erfahrung oder Einsicht, 1 offene Frage. Mindestens 15 Wörter (ausser Art 9 Einzeiler), Namen nutzen, kein Link, kein Verkauf.
 
 ### Regeln
 
-- 2 bis 4 Sätze. Eine Idee.
+- 2 bis 5 Sätze. Eine Idee.
 - Nie anfangen mit "Toller Beitrag", "Super Post", "Sehr wahr", "Absolut einverstanden", "Das spricht mir aus der Seele" oder Vorname mit Ausrufezeichen.
 - Kein Emoji am Anfang. Den Post nicht wiederholen.
 - Passt der Kommentar unter jeden Post zum Thema, ist er Rauschen.
@@ -69,4 +69,4 @@ In dieser Reihenfolge schreiben, aufhören, wenn der Wert aufhört.
 
 ## Nie
 
-Nicht selbst posten, nicht per Browser veröffentlichen. Automatisches Posten und Auslesen verstösst gegen die LinkedIn-Nutzungsbedingungen. Der Skill schreibt, der Mensch postet.
+Nicht selbst posten, nicht per Browser veröffentlichen. Automatisches Posten und Auslesen verstösst gegen die LinkedIn-Nutzungsbedingungen. Der Assistent schreibt, der Mensch postet.

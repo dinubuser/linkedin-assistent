@@ -40,6 +40,6 @@ Umrechnung: Engagements pro Beitrag = Rate mal Follower. Bei 2'000 Followern sin
 
 ## Grenzen
 
-- Herstellerstudie: Der Herausgeber verkauft ein Tool für LinkedIn und hat ein Interesse an klaren Regeln.
+- Herstellerstudie: Der Herausgeber ist ein Anbieter von LinkedIn-Werkzeugen und hat ein Interesse an klaren Regeln.
 - Korrelation, kein Beweis. Auch die Gruppe der besten Creators unterscheidet sich vor allem in Länge, Bild und Verzicht auf Hashtags, nicht in der Zahl der Beiträge.
 - Der eigene Median schlägt jede fremde Zahl. Die Studie dient zum Einordnen und für Testideen.

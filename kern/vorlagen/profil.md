@@ -30,5 +30,8 @@ Stand: JJJJ-MM-TT
 ## Keywords
 (Begriffe, die in Profil und Beiträgen vorkommen sollen)
 
+## Follower (Stand)
+(Zahl und Datum, für die Benchmark-Zeile)
+
 ## Rhythmus
 (Beiträge pro Woche, Tage, Uhrzeit)
