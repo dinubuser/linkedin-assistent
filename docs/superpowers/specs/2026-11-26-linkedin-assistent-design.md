@@ -143,6 +143,7 @@ Ziel: Einrichtung komplett in der ChatGPT-App auf dem Handy, ohne Computer, ohne
 - Der Scan prüft Arbeitsordner **und** die ganze Git-Geschichte (`git log -p`). Treffer gleich null, sonst keine Veröffentlichung.
 - Übernommene Dateien aus Vorlagen werden vor dem ersten Commit bereinigt (persönliche Beispiele, Namen, Gerätenamen).
 - Zusätzlich `skillspector scan --no-llm` über das ganze Paket.
+- Commits nur mit der GitHub-Noreply-Adresse als Autor (im Repo fest eingestellt). Der Scan prüft auch die Autorenzeilen (`git log --format='%an %ae'`).
 
 ## Tests
 
