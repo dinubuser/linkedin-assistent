@@ -1,0 +1,43 @@
+import os
+import pathlib
+import subprocess
+
+CC = pathlib.Path(__file__).resolve().parents[1] / "claude-code"
+SKILLS = ["linkedin-einrichten", "linkedin-recherche", "linkedin-kommentare", "linkedin-slop-check"]
+
+
+def installiere(home):
+    return subprocess.run(["bash", str(CC / "install.sh")], env=dict(os.environ, HOME=str(home)),
+                          capture_output=True, text=True)
+
+
+def test_frische_installation(tmp_path):
+    r = installiere(tmp_path)
+    assert r.returncode == 0, r.stderr
+    c = tmp_path / ".claude"
+    assert (c / "agents/linkedin-assistent.md").is_file()
+    for s in SKILLS:
+        assert (c / "skills" / s / "SKILL.md").is_file(), s
+    assert (c / "skills/linkedin-slop-check/slop_check.py").is_file()
+    l = c / "linkedin"
+    assert (l / "entwuerfe").is_dir() and (l / "daten").is_dir()
+    assert oct(l.stat().st_mode)[-3:] == "700"
+
+
+def test_persoenlicher_ordner_bleibt(tmp_path):
+    installiere(tmp_path)
+    profil = tmp_path / ".claude/linkedin/profil.md"
+    profil.write_text("MEIN PROFIL\n")
+    r = installiere(tmp_path)
+    assert r.returncode == 0
+    assert profil.read_text() == "MEIN PROFIL\n"
+
+
+def test_zweite_installation_sichert_und_archiviert(tmp_path):
+    installiere(tmp_path)
+    installiere(tmp_path)
+    c = tmp_path / ".claude"
+    assert len(list((c / "agents").glob("linkedin-assistent.md.bak-*"))) == 1
+    direkt = sorted(p.name for p in (c / "skills").iterdir())
+    assert direkt == sorted(SKILLS + ["_archiv"])
+    assert len(list((c / "skills/_archiv").iterdir())) == 4
