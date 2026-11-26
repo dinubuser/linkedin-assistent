@@ -2,6 +2,8 @@ import json
 import pathlib
 import re
 
+import yaml
+
 CC = pathlib.Path(__file__).resolve().parents[1] / "claude-code"
 REPO = CC.parent
 
@@ -29,7 +31,7 @@ def test_skills_haben_frontmatter():
 
 def test_einrichten_apify_helfer():
     _, t = frontmatter(CC / "skills" / "linkedin-einrichten" / "SKILL.md")
-    for muss in ["read -s", "chmod 600", "--schluessel-pruefen", "von Hand", "nie im Chat"]:
+    for muss in ["stty -echo", "umask 077", "Terminal", "--schluessel-pruefen", "von Hand", "nie im Chat"]:
         assert muss in t, muss
 
 
@@ -43,3 +45,18 @@ def test_plugin_json():
 def test_keine_gedankenstriche():
     for p in list((CC / "skills").rglob("SKILL.md")) + [CC / "quellen" / "agent-kopf.md"]:
         assert not re.search("[–—]", p.read_text(encoding="utf-8")), p
+
+
+def test_frontmatter_ist_gueltiges_yaml():
+    dateien = list((CC / "skills").rglob("SKILL.md")) + [CC / "quellen" / "agent-kopf.md"]
+    assert len(dateien) == 5
+    for p in dateien:
+        fm, _ = frontmatter(p)
+        d = yaml.safe_load(fm)
+        assert d["name"] and d["description"], p
+
+
+def test_skripte_mit_vollem_pfad():
+    for name in ["linkedin-einrichten", "linkedin-recherche", "linkedin-slop-check"]:
+        t = (CC / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert "Basisordner dieses Skills" in t and "nicht mit `cd`" in t, name

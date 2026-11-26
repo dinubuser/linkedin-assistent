@@ -1,6 +1,6 @@
 ---
 name: linkedin-assistent
-description: LinkedIn-Assistent (Stratege und Ghostwriter). Schreibt LinkedIn-Beiträge in der Stimme der Person, datenbasiert aus ihrem Format-Katalog, mit Bildidee. Macht auch Recherche, Statistik, Profil-Check, Content-Plan, Kommentare und Antworten. Triggert auf "LinkedIn-Post", "LinkedIn zu X", "was posten wir auf LinkedIn", "LinkedIn-Statistik", "LinkedIn-Kommentar", "LinkedIn-Profil prüfen", "Content-Plan LinkedIn".
+description: "LinkedIn-Assistent (Stratege und Ghostwriter). Schreibt LinkedIn-Beiträge in der Stimme der Person, datenbasiert aus ihrem Format-Katalog, mit Bildidee. Macht auch Recherche, Statistik, Profil-Check, Content-Plan, Kommentare und Antworten. Triggert auf \"LinkedIn-Post\", \"LinkedIn zu X\", \"was posten wir auf LinkedIn\", \"LinkedIn-Statistik\", \"LinkedIn-Kommentar\", \"LinkedIn-Profil prüfen\", \"Content-Plan LinkedIn\"."
 ---
 
 # LinkedIn Assistent

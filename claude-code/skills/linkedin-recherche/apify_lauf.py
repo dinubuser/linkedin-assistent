@@ -5,7 +5,7 @@ Liest den Schlüssel selbst aus ~/.claude/linkedin/.env und zeigt ihn nie an.
 Nutzt den Actor harvestapi/linkedin-post-search (ohne Login-Cookie).
 
   python3 apify_lauf.py --schluessel-pruefen
-  python3 apify_lauf.py --suche "pflege ki" --max-posts 20 --obergrenze 0.10 --nur-schaetzen
+  python3 apify_lauf.py --suche "pflege ki" --max-posts 20 --nur-schaetzen
   python3 apify_lauf.py --autor https://www.linkedin.com/in/NAME --max-posts 15 --zeitraum month --obergrenze 0.20 --art vorbilder
 """
 import argparse
@@ -14,6 +14,7 @@ import json
 import os
 import pathlib
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -22,6 +23,13 @@ API = "https://api.apify.com/v2"
 PREIS_POST = 0.002
 PREIS_PROFIL_MAIN = 0.002
 ZEITRAEUME = ["any", "24h", "week", "month", "3months", "6months", "year"]
+
+HINWEISE = {
+    401: "Schlüssel prüfen.",
+    402: "Kostenlimit oder Guthaben prüfen.",
+    408: "Lauf dauerte über 300 Sekunden. Er kann bei Apify weiterlaufen, Ergebnis in der Apify-Konsole unter Runs holen.",
+    429: "Zu viele Anfragen, später erneut.",
+}
 
 oeffne = urllib.request.urlopen
 
@@ -65,8 +73,14 @@ def anfrage(url, schluessel, daten=None):
         kopf["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=None if daten is None else json.dumps(daten).encode("utf-8"),
                                  headers=kopf, method="GET" if daten is None else "POST")
-    with oeffne(req, timeout=330) as r:
-        return json.loads(r.read().decode("utf-8"))
+    try:
+        with oeffne(req, timeout=330) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        hinweis = HINWEISE.get(e.code, "")
+        raise SystemExit(f"Apify antwortet mit HTTP {e.code}. {hinweis}".strip())
+    except (urllib.error.URLError, TimeoutError):
+        raise SystemExit("Keine Verbindung zu Apify.")
 
 
 def schluessel_pruefen():
@@ -109,19 +123,26 @@ def main(argv=None):
         return schluessel_pruefen()
     if not (a.autor or a.suche):
         ap.error("--autor oder --suche angeben")
-    if a.obergrenze is None:
-        ap.error("--obergrenze ist Pflicht")
+    if a.autor and a.suche:
+        ap.error("--autor und --suche nicht zusammen verwenden")
+    if a.autor and len(a.autor) > 10:
+        ap.error("höchstens 10 --autor")
+    if a.max_posts < 1:
+        ap.error("--max-posts muss mindestens 1 sein")
 
     eingabe = baue_eingabe(a.autor, a.suche, a.max_posts, a.zeitraum)
     kosten = schaetze_kosten(eingabe)
-    print(f"Geschätzte Kosten: {kosten:.3f} USD (Obergrenze {a.obergrenze:.2f} USD)")
     if a.nur_schaetzen:
+        print(f"Geschätzte Kosten: {kosten:.3f} USD")
         return 0
+    if a.obergrenze is None:
+        ap.error("--obergrenze ist Pflicht, wenn gelaufen wird")
+    print(f"Geschätzte Kosten: {kosten:.3f} USD (Obergrenze {a.obergrenze:.2f} USD)")
     if kosten > a.obergrenze:
         raise SystemExit("Abbruch: Schätzung liegt über der Obergrenze. Weniger Beiträge wählen oder Obergrenze bewusst erhöhen.")
 
     daten = starte(eingabe, a.obergrenze)
-    ziel = ordner() / "daten" / f"scrape-{a.art}-{datetime.date.today().isoformat()}.json"
+    ziel = ordner() / "daten" / f"scrape-{a.art}-{datetime.datetime.now().strftime('%Y-%m-%d-%H%M')}.json"
     ziel.parent.mkdir(parents=True, exist_ok=True)
     ziel.write_text(json.dumps(daten, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(daten)} Beiträge gespeichert: {ziel}")

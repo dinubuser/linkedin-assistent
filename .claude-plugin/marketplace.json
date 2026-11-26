@@ -1,5 +1,6 @@
 {
   "name": "linkedin-assistent",
+  "description": "Deutscher LinkedIn-Assistent für Claude Code und ChatGPT",
   "owner": { "name": "Dinu Buser" },
   "plugins": [
     {

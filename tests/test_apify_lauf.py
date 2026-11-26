@@ -85,3 +85,62 @@ def test_schluessel_pruefen_zeigt_nur_namen(tmp_path, monkeypatch, capsys):
     assert al.main(["--schluessel-pruefen"]) == 0
     out = capsys.readouterr().out
     assert "anna" in out and "geheim123" not in out
+
+
+def test_nur_schaetzen_ohne_obergrenze(tmp_path, monkeypatch, capsys):
+    mit_ordner(tmp_path, monkeypatch, token=None)
+    assert al.main(["--suche", "x", "--nur-schaetzen"]) == 0
+    assert "Geschätzte Kosten" in capsys.readouterr().out
+
+
+def test_lauf_ohne_obergrenze_ist_fehler(tmp_path, monkeypatch):
+    mit_ordner(tmp_path, monkeypatch)
+    monkeypatch.setattr(al, "oeffne", lambda *a, **k: pytest.fail("darf nicht laufen"))
+    with pytest.raises(SystemExit):
+        al.main(["--suche", "x"])
+
+
+@pytest.mark.parametrize("code,hinweis", [(401, "Schlüssel prüfen"), (402, "Kostenlimit"), (408, "300 Sekunden"), (429, "später")])
+def test_http_fehler_ohne_schluessel(tmp_path, monkeypatch, code, hinweis):
+    import urllib.error
+    mit_ordner(tmp_path, monkeypatch)
+
+    def oeffne(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, code, "x", {"Authorization": "Bearer geheim123"}, None)
+
+    monkeypatch.setattr(al, "oeffne", oeffne)
+    with pytest.raises(SystemExit) as e:
+        al.main(["--suche", "x", "--obergrenze", "0.1"])
+    msg = str(e.value)
+    assert f"HTTP {code}" in msg and hinweis in msg and "geheim123" not in msg
+
+
+def test_keine_verbindung(tmp_path, monkeypatch):
+    import urllib.error
+    mit_ordner(tmp_path, monkeypatch)
+
+    def oeffne(req, timeout=None):
+        raise urllib.error.URLError("weg")
+
+    monkeypatch.setattr(al, "oeffne", oeffne)
+    with pytest.raises(SystemExit) as e:
+        al.main(["--suche", "x", "--obergrenze", "0.1"])
+    assert "Keine Verbindung zu Apify" in str(e.value)
+
+
+def test_argumentfehler():
+    with pytest.raises(SystemExit):
+        al.main(["--autor", *[f"https://www.linkedin.com/in/{i}" for i in range(11)], "--nur-schaetzen"])
+    with pytest.raises(SystemExit):
+        al.main(["--autor", "https://www.linkedin.com/in/a", "--suche", "x", "--nur-schaetzen"])
+    with pytest.raises(SystemExit):
+        al.main(["--suche", "x", "--max-posts", "0", "--nur-schaetzen"])
+
+
+def test_dateiname_mit_uhrzeit(tmp_path, monkeypatch):
+    import re
+    mit_ordner(tmp_path, monkeypatch)
+    monkeypatch.setattr(al, "oeffne", lambda req, timeout=None: Antwort(b"[]"))
+    al.main(["--suche", "x", "--obergrenze", "0.1", "--art", "test"])
+    name = next((tmp_path / "daten").glob("scrape-test-*.json")).name
+    assert re.fullmatch(r"scrape-test-\d{4}-\d{2}-\d{2}-\d{4}\.json", name)

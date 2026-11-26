@@ -1,6 +1,6 @@
 ---
 name: linkedin-kommentare
-description: Schreibt Kommentare unter fremde LinkedIn-Beiträge und Antworten unter eigene. Verwenden bei "kommentier das", "was schreib ich da", "antworte auf diese Kommentare".
+description: "Schreibt Kommentare unter fremde LinkedIn-Beiträge und Antworten unter eigene. Verwenden bei \"LinkedIn-Kommentar\", \"kommentier diesen LinkedIn-Beitrag\", \"antworte auf Kommentare unter meinem LinkedIn-Post\"."
 ---
 
 # LinkedIn-Kommentare

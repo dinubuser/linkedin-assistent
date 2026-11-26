@@ -1,6 +1,6 @@
 ---
 name: linkedin-slop-check
-description: Prüft deutsche Texte auf KI-Spuren (Gedankenstriche, Floskeln, typische Muster, unsichtbare Zeichen) mit einem lokalen Skript, bereinigt sie und bewertet sie. Verwenden bei "klingt das nach KI", Slop-Check, entslopen, und vor jedem LinkedIn-Post, Kommentar oder jeder Nachricht.
+description: "Prüft deutsche Texte auf KI-Spuren (Gedankenstriche, Floskeln, typische Muster, unsichtbare Zeichen) mit einem lokalen Skript, bereinigt sie und bewertet sie. Verwenden bei \"klingt das nach KI\", Slop-Check, entslopen, und vor jedem LinkedIn-Post, Kommentar oder jeder Nachricht."
 ---
 
 # Slop-Check (Deutsch)
@@ -9,7 +9,7 @@ Entfernt den Maschinen-Fingerabdruck aus deutschen Texten. Nach linkedin-agent-s
 
 ## Werkzeug
 
-Im Ordner dieses Skills liegen `slop_check.py` (keine Zusatzpakete, kein Internet) und `slop_de.json` (Wortliste, frei bearbeitbar). Das Skript liegt im Ordner dieses Skills.
+Im Ordner dieses Skills liegen `slop_check.py` (keine Zusatzpakete, kein Internet) und `slop_de.json` (Wortliste, frei bearbeitbar). Das Skript liegt im Ordner dieses Skills. Rufe das Skript mit vollem Pfad über den Basisordner dieses Skills auf (er steht beim Laden des Skills), nicht mit `cd`.
 
 ```bash
 python3 slop_check.py entwurf.txt                  # Bericht und Bewertung

@@ -1,6 +1,6 @@
 ---
 name: linkedin-einrichten
-description: Richtet den LinkedIn Assistent ein: Interview, Stimme, Datenquelle (Apify oder von Hand), erster Katalog, erster Entwurf. Verwenden bei "LinkedIn Assistent einrichten", "Setup LinkedIn", "Apify einrichten", "Einrichtung wiederholen".
+description: "Richtet den LinkedIn Assistent ein: Interview, Stimme, Datenquelle (Apify oder von Hand), erster Katalog, erster Entwurf. Verwenden bei \"LinkedIn Assistent einrichten\", \"Setup LinkedIn\", \"Apify einrichten\", \"Einrichtung wiederholen\"."
 ---
 
 # LinkedIn Assistent einrichten
@@ -23,13 +23,14 @@ Hilf so:
 
 1. Konto auf `https://apify.com` anlegen (Gratis-Plan).
 2. In Apify: Settings, API & Integrations, Personal API token kopieren.
-3. Die Person tippt selbst diese Zeile in Claude Code (mit `!` am Anfang, damit sie im Terminal läuft). Der Schlüssel wird verdeckt eingegeben und erscheint nie im Chat:
+3. Die Person öffnet ein normales Terminal-Fenster (nicht den Chat, nicht mit `!`) und fügt diese Zeile ein. Sie funktioniert in bash und zsh:
 
 ```bash
-! mkdir -p ~/.claude/linkedin && chmod 700 ~/.claude/linkedin && read -s -p "Apify-Schlüssel einfügen und Enter: " T && printf 'APIFY_TOKEN=%s\n' "$T" > ~/.claude/linkedin/.env && chmod 600 ~/.claude/linkedin/.env && unset T && echo " gespeichert"
+mkdir -p ~/.claude/linkedin && chmod 700 ~/.claude/linkedin && printf 'Apify-Schlüssel einfügen, Enter: ' && stty -echo && IFS= read -r T; stty echo; echo; [ -n "$T" ] && (umask 077; printf 'APIFY_TOKEN=%s\n' "$T" > ~/.claude/linkedin/.env) && unset T && echo gespeichert
 ```
 
-4. Prüfen: `python3 <Ordner des Skills linkedin-recherche>/apify_lauf.py --schluessel-pruefen`.
+   Erkläre dazu: Die Eingabe bleibt unsichtbar. Die Datei ist nur für die Person lesbar (Rechte 600). Der Schlüssel kommt nie in den Chat.
+4. Prüfen: `python3 <Basisordner dieses Skills>/../linkedin-recherche/apify_lauf.py --schluessel-pruefen`. Rufe das Skript mit vollem Pfad über den Basisordner dieses Skills auf (er steht beim Laden des Skills), nicht mit `cd`.
 
 Kein Apify gewünscht: Weg «von Hand». Die Person liefert 3 bis 5 Beiträge mit Datum, Likes, Kommentaren, Medium oder Screenshot. Das Format steht im Skill `linkedin-recherche`.
 

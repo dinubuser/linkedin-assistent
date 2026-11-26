@@ -1,6 +1,6 @@
 ---
 name: linkedin-recherche
-description: Holt öffentliche LinkedIn-Beiträge aus der eigenen Nische (Apify oder von Hand) und frischt den Format-Katalog auf. Verwenden bei "Refresh", "was läuft gerade", "scrape neu", "Vorbilder auswerten", "Beiträge von Hand eintragen".
+description: "Holt öffentliche LinkedIn-Beiträge aus der eigenen Nische (Apify oder von Hand) und frischt den Format-Katalog auf. Verwenden bei \"LinkedIn Refresh\", \"was läuft gerade auf LinkedIn\", \"LinkedIn-Vorbilder auswerten\", \"LinkedIn-Beiträge von Hand eintragen\"."
 ---
 
 # LinkedIn-Recherche
@@ -9,18 +9,22 @@ Das Skript `apify_lauf.py` liegt im Ordner dieses Skills. Den Schlüssel liest e
 
 ## Kosten vor jedem Lauf
 
-1. Zuerst mit `--nur-schaetzen` laufen lassen und die Zahl nennen.
+1. Zuerst mit `--nur-schaetzen` laufen lassen, ohne `--obergrenze`. Die Zahl nennen.
 2. Auf ein Ja warten.
-3. Dann mit `--obergrenze` laufen lassen.
+3. Dann mit `--obergrenze` laufen lassen: die Schätzung aufgerundet, höchstens das 1,5-Fache.
+
+Rufe das Skript mit vollem Pfad über den Basisordner dieses Skills auf (er steht beim Laden des Skills), nicht mit `cd`.
 
 ```bash
 # Vorbilder (bis 10 Profile)
-python3 apify_lauf.py --autor <Profil-URL> --autor <Profil-URL> --zeitraum month --art vorbilder --nur-schaetzen
-python3 apify_lauf.py --autor <Profil-URL> --zeitraum month --art vorbilder --obergrenze 1.0
+python3 <Basisordner>/apify_lauf.py --autor <Profil-URL> --autor <Profil-URL> --zeitraum month --art vorbilder --nur-schaetzen
+python3 <Basisordner>/apify_lauf.py --autor <Profil-URL> --zeitraum month --art vorbilder --obergrenze 1.0
 
 # Suche (englisch-lastig, für deutschsprachige Nischen besser Vorbilder)
-python3 apify_lauf.py --suche "<Begriff>" --art suche --obergrenze 1.0
+python3 <Basisordner>/apify_lauf.py --suche "<Begriff>" --art suche --obergrenze 1.0
 ```
+
+`--autor` und `--suche` nicht mischen.
 
 ## Eingabe von Hand
 
