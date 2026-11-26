@@ -29,7 +29,7 @@ Hilf so:
 mkdir -p ~/.claude/linkedin && chmod 700 ~/.claude/linkedin && printf 'Apify-Schlüssel einfügen, Enter: ' && stty -echo && IFS= read -r T; stty echo; echo; [ -n "$T" ] && (umask 077; printf 'APIFY_TOKEN=%s\n' "$T" > ~/.claude/linkedin/.env) && unset T && echo gespeichert
 ```
 
-   Erkläre dazu: Die Eingabe bleibt unsichtbar. Die Datei ist nur für die Person lesbar (Rechte 600). Der Schlüssel kommt nie in den Chat.
+   Erkläre dazu: Die Eingabe bleibt unsichtbar. Die Datei ist nur für die Person lesbar (Rechte 600). Der Schlüssel erscheint nie im Chat.
 4. Prüfen: `python3 <Basisordner dieses Skills>/../linkedin-recherche/apify_lauf.py --schluessel-pruefen`. Rufe das Skript mit vollem Pfad über den Basisordner dieses Skills auf (er steht beim Laden des Skills), nicht mit `cd`.
 
 Kein Apify gewünscht: Weg «von Hand». Die Person liefert 3 bis 5 Beiträge mit Datum, Likes, Kommentaren, Medium oder Screenshot. Das Format steht im Skill `linkedin-recherche`.
